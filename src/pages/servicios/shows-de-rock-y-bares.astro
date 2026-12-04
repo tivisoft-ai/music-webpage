@@ -1,0 +1,39 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import { routes, mensajes } from '../../config/site';
+---
+
+<ServicePage
+  path={routes.rock}
+  metaTitle="Show en Vivo para Bares, Pubs y Hoteles en Bogotá: Baladas, Pop y Rock | LeoVinz"
+  metaDescription="Show en vivo de baladas, pop y rock en español para bares, pubs y hoteles en Bogotá: Juanes, Jarabe de Palo, Manuel Medrano, La Unión y canciones originales. Formatos acústico, trío y banda."
+  breadcrumb="Shows en bares y hoteles"
+  eyebrow="Formato concierto"
+  h1="Baladas, pop y rock en español para bares, pubs y hoteles"
+  subtitle="Las canciones que tu público canta de principio a fin, con la energía de un concierto y el sello de la música original de LeoVinz."
+  serviceType="Show de música en vivo"
+  waMessage={mensajes.rock}
+  benefits={[
+    { title: 'Repertorio que se canta', text: 'Baladas, pop y rock en español de Juanes, Jarabe de Palo, Manuel Medrano, La Unión y más.' },
+    { title: 'Artista con música propia', text: 'Canciones originales que le dan identidad a tu noche y atraen público propio.' },
+    { title: 'Formatos flexibles', text: 'Desde acústico para espacios pequeños hasta banda para noches de alto volumen.' },
+    { title: 'Noches recurrentes', text: 'Ideal para residencias semanales o mensuales que fidelizan clientes.' },
+    { title: 'Montaje ágil', text: 'Llegamos, montamos y probamos sonido sin interrumpir la operación del lugar.' },
+    { title: 'Coordinación directa', text: 'Fechas, horarios y requerimientos se cuadran por WhatsApp con la Booking Manager.' },
+  ]}
+  formatos={[
+    { name: 'Acústico', text: 'Voz y guitarra para terrazas, restaurantes y lobbies de hotel.' },
+    { name: 'Trío / formato medio', text: 'Más cuerpo sonoro para pubs y bares con público de pie.' },
+    { name: 'Banda completa', text: 'Para noches temáticas, aniversarios del lugar y eventos especiales.' },
+  ]}
+  ideal={['Bares y pubs con música en vivo', 'Hoteles y restaurantes', 'Noches temáticas de música en español', 'Lanzamientos y aperturas de locales', 'Residencias semanales o mensuales']}
+  related={[
+    { label: 'Formatos y repertorio completo', href: routes.formatos },
+    { label: 'Música original de LeoVinz', href: routes.musica },
+  ]}
+  faq={[
+    { q: '¿Qué canciones incluye el show?', a: 'Éxitos de artistas como Juanes, Jarabe de Palo, Manuel Medrano y La Unión ("Lobo Hombre en París"), entre otros, combinados con canciones originales de LeoVinz. Puedes pedir el setlist actualizado por WhatsApp.' },
+    { q: '¿Cuánto dura el show?', a: 'Lo ajustamos a tu operación. Lo habitual son uno o varios sets con pausas, según el horario del lugar.' },
+    { q: '¿Tocan en hoteles y espacios donde el volumen debe ser moderado?', a: 'Sí. El formato acústico está pensado justamente para espacios donde la música acompaña sin invadir.' },
+  ]}
+/>

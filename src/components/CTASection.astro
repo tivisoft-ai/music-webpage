@@ -1,0 +1,25 @@
+---
+import { wa, mensajes } from '../config/site';
+interface Props {
+  title?: string;
+  text?: string;
+  message?: string;
+  button?: string;
+}
+const {
+  title = '¿Tienes una fecha en mente?',
+  text = 'Escríbele directo a la Booking Manager. Te respondemos con disponibilidad, formato recomendado y cotización.',
+  message = mensajes.general,
+  button = 'Cotizar por WhatsApp',
+} = Astro.props;
+---
+
+<section class="section">
+  <div class="container-x">
+    <div class="card stage-glow relative overflow-hidden px-6 py-14 text-center sm:px-12">
+      <h2 class="mx-auto max-w-2xl text-3xl font-extrabold sm:text-4xl">{title}</h2>
+      <p class="mx-auto mt-4 max-w-xl text-silver">{text}</p>
+      <a href={wa(message)} target="_blank" rel="noopener" class="btn-gold mt-8 !px-8 !py-4 !text-base">{button}</a>
+    </div>
+  </div>
+</section>

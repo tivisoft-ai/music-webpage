@@ -1,0 +1,104 @@
+---
+// Plantilla común para las páginas de servicios.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import FAQ from './FAQ.astro';
+import CTASection from './CTASection.astro';
+import TrustBanner from './TrustBanner.astro';
+import { wa, routes } from '../config/site';
+import { serviceSchema, faqSchema, breadcrumbSchema } from '../lib/schema';
+
+interface Props {
+  path: string;
+  metaTitle: string;
+  metaDescription: string;
+  breadcrumb: string;
+  eyebrow: string;
+  h1: string;
+  subtitle: string;
+  serviceType: string;
+  waMessage: string;
+  benefits: { title: string; text: string }[];
+  formatos: { name: string; text: string }[];
+  ideal: string[];
+  faq: { q: string; a: string }[];
+  related?: { label: string; href: string }[];
+}
+const p = Astro.props;
+---
+
+<BaseLayout
+  title={p.metaTitle}
+  description={p.metaDescription}
+  waMessage={p.waMessage}
+  schema={[
+    serviceSchema({ name: p.h1, description: p.metaDescription, path: p.path, serviceType: p.serviceType }),
+    faqSchema(p.faq),
+    breadcrumbSchema([
+      { name: 'Inicio', path: '/' },
+      { name: 'Servicios', path: routes.servicios },
+      { name: p.breadcrumb, path: p.path },
+    ]),
+  ]}
+>
+  <PageHero eyebrow={p.eyebrow} title={p.h1} subtitle={p.subtitle}>
+    <a href={wa(p.waMessage)} target="_blank" rel="noopener" class="btn-gold !px-8 !py-4 !text-base">Cotizar por WhatsApp</a>
+    <a href={routes.formatos} class="btn-outline !px-8 !py-4 !text-base">Ver formatos y repertorio</a>
+  </PageHero>
+
+  <section class="section">
+    <div class="container-x">
+      <h2 class="text-3xl font-extrabold sm:text-4xl">Por qué elegir a LeoVinz</h2>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          p.benefits.map((b) => (
+            <div class="card p-6">
+              <h3 class="text-lg font-bold text-gold">{b.title}</h3>
+              <p class="mt-2 text-silver">{b.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-line">
+    <div class="container-x grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <div>
+        <h2 class="text-3xl font-extrabold">Formatos disponibles</h2>
+        <div class="mt-8 space-y-4">
+          {
+            p.formatos.map((f) => (
+              <div class="card p-6">
+                <h3 class="text-lg font-bold">{f.name}</h3>
+                <p class="mt-2 text-silver">{f.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div>
+        <h2 class="text-3xl font-extrabold">Ideal para</h2>
+        <ul class="mt-8 space-y-3">
+          {p.ideal.map((i) => <li class="flex gap-3 text-white/85"><span class="text-gold">✦</span>{i}</li>)}
+        </ul>
+        {
+          p.related && (
+            <div class="mt-10">
+              <h3 class="text-sm font-semibold tracking-wider text-silver uppercase">También te puede servir</h3>
+              <ul class="mt-4 space-y-2">
+                {p.related.map((r) => <li><a href={r.href} class="text-gold hover:underline">{r.label} →</a></li>)}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+    </div>
+    <div class="container-x mt-14">
+      <TrustBanner />
+    </div>
+  </section>
+
+  <FAQ items={p.faq} />
+  <CTASection message={p.waMessage} />
+</BaseLayout>

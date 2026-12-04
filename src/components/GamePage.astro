@@ -1,0 +1,84 @@
+---
+// Contenido completo de la ficha del juego (se usa en /juego).
+import GameCard from './GameCard.astro';
+import YouTubeFacade from './YouTubeFacade.astro';
+import { site, routes } from '../config/site';
+const j = site.juego;
+---
+
+<section class="relative overflow-hidden border-b border-line">
+  <div class="container-x py-16 sm:py-24">
+    <GameCard />
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-x grid gap-12 lg:grid-cols-2">
+    <div>
+      <h2 class="text-3xl font-extrabold">Sobre el juego</h2>
+      <p class="mt-4 text-white/85">
+        "{j.nombre}" es una aventura narrativa en la que Debi, un oso polar, viaja por Colombia en su bicicleta, con la canción de LeoVinz del mismo nombre como banda sonora. Se juega en el navegador, en el celular y en el PC.
+      </p>
+      <a href={j.url} target="_blank" rel="noopener" class="mt-5 inline-block font-semibold text-lime underline-offset-4 hover:underline">
+        Página oficial del juego en {j.estudio} →
+      </a>
+      <dl class="mt-8 grid grid-cols-2 gap-4 text-sm">
+        <div class="card p-4"><dt class="text-silver">Versión</dt><dd class="mt-1 font-semibold">{j.version}</dd></div>
+        <div class="card p-4"><dt class="text-silver">Estudio</dt><dd class="mt-1 font-semibold">{j.estudio}</dd></div>
+        <div class="card p-4"><dt class="text-silver">Plataformas</dt><dd class="mt-1 font-semibold">Web, Android, Windows</dd></div>
+        <div class="card p-4"><dt class="text-silver">Idioma</dt><dd class="mt-1 font-semibold">Español</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2 class="text-3xl font-extrabold">La canción oficial</h2>
+      <div class="mt-5">
+        {
+          site.musica.cancionJuegoVideoId ? (
+            <YouTubeFacade id={site.musica.cancionJuegoVideoId} title="Pedaleando sin parar, canción oficial" />
+          ) : (
+            <a href={routes.musica} class="card block p-8 text-silver hover:border-lime/50">Escúchala en la sección de música original →</a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section border-t border-line">
+  <div class="container-x max-w-3xl">
+    <h2 class="text-3xl font-extrabold">Cómo instalarlo</h2>
+    <div class="mt-8 space-y-6">
+      <div class="card p-6">
+        <h3 class="text-lg font-bold text-lime">Android (APK)</h3>
+        <ol class="mt-3 list-decimal space-y-1 pl-5 text-white/85">
+          <li>Toca "Descargar APK": se abre la página oficial del juego. Descarga allí el archivo y ábrelo.</li>
+          <li>Si Android lo pide, permite "Instalar apps de fuentes desconocidas" para tu navegador.</li>
+          <li>Instala y juega. Es la versión oficial publicada por LeoVinz.</li>
+        </ol>
+        {j.sha256Apk && <p class="mt-3 font-mono text-xs break-all text-silver">SHA-256: {j.sha256Apk}</p>}
+      </div>
+      <div class="card p-6">
+        <h3 class="text-lg font-bold text-lime">Windows (.EXE)</h3>
+        <ol class="mt-3 list-decimal space-y-1 pl-5 text-white/85">
+          <li>Toca "Descargar .EXE": se abre la página oficial del juego. Descarga allí el archivo y ábrelo.</li>
+          <li>Si aparece el aviso azul de Windows SmartScreen, toca "Más información" y luego "Ejecutar de todas formas". Sale porque es un juego indie sin firma comercial.</li>
+          <li>Solo funciona en PC con Windows.</li>
+        </ol>
+        {j.sha256Exe && <p class="mt-3 font-mono text-xs break-all text-silver">SHA-256: {j.sha256Exe}</p>}
+      </div>
+      <div class="card p-6">
+        <h3 class="text-lg font-bold text-lime">Navegador</h3>
+        <p class="mt-3 text-white/85">Sin instalar nada: toca "Jugar Online" y juega desde la página oficial del juego.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section border-t border-line">
+  <div class="container-x text-center">
+    <p class="eyebrow">Además del juego</p>
+    <h2 class="mt-3 text-3xl font-extrabold">LeoVinz también toca en vivo</h2>
+    <p class="mx-auto mt-4 max-w-xl text-silver">Baladas, pop, rock en español y formato crossover para empresas, bares y fiestas en Bogotá y Colombia.</p>
+    <a href={routes.home} class="btn-outline mt-8">Conocer al artista</a>
+  </div>
+</section>

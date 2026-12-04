@@ -1,0 +1,92 @@
+---
+// Tarjeta del videojuego. Es el ÚNICO lugar donde se usan verde lima y magenta.
+import { site, routes } from '../config/site';
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const j = site.juego;
+---
+
+<div
+  class="game-card relative overflow-hidden rounded-3xl border border-lime/25 bg-white/[0.04] p-6 backdrop-blur-xl sm:p-8"
+  style="box-shadow: 0 0 60px -20px rgba(236,72,153,.45), inset 0 1px 0 rgba(255,255,255,.06)"
+>
+  <div class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-magenta/25 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-lime/15 blur-3xl"></div>
+
+  <div class="relative grid items-center gap-6 md:grid-cols-[220px_1fr]">
+    <img src={site.assets.juegoArte} alt={`Oso en bicicleta de ${j.nombre}`} width="589" height="605" loading="lazy" class="mx-auto h-auto w-52 md:w-full" />
+
+    <div>
+      <p class="text-xs font-bold tracking-[0.2em] text-lime uppercase">Videojuego oficial</p>
+      <h2 class={compact ? 'mt-2 text-2xl font-extrabold sm:text-3xl' : 'mt-2 text-3xl font-extrabold sm:text-4xl'}>
+        ¿Vienes por el sticker?
+      </h2>
+      <p class="mt-2 text-white/80">
+        Mira el videoclip de <strong class="text-lime">"{j.nombre}"</strong> y juega el videojuego oficial.
+      </p>
+
+      <a
+        href={site.musica.exito.youtube}
+        target="_blank"
+        rel="noopener"
+        class="btn mt-5 bg-magenta text-obsidian hover:brightness-110"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        Mira la canción "{j.nombre}"
+      </a>
+
+      <div class="game-buttons mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a
+          data-platform="web"
+          href={j.url}
+          target="_blank"
+          rel="noopener"
+          class="btn-lime"
+        >
+          Jugar Online
+        </a>
+        <a
+          data-platform="android"
+          href={j.url}
+          target="_blank"
+          rel="noopener"
+          class="btn flex-col !gap-0 border border-lime/50 text-white hover:bg-lime/10"
+        >
+          <span>Descargar APK (Android)</span>
+          <span class="text-[11px] font-normal text-silver">Versión oficial directa{j.apkPeso && ` · ${j.apkPeso}`}</span>
+        </a>
+        <a
+          data-platform="windows"
+          href={j.url}
+          target="_blank"
+          rel="noopener"
+          class="btn flex-col !gap-0 border border-white/25 text-white hover:bg-white/5"
+        >
+          <span>Descargar .EXE (Windows)</span>
+          <span class="text-[11px] font-normal text-silver">Solo PC{j.exePeso && ` · ${j.exePeso}`}</span>
+        </a>
+      </div>
+      {
+        compact && (
+          <a href={routes.juego} class="mt-4 inline-block text-sm text-silver underline-offset-4 hover:text-lime hover:underline">
+            Ver ficha completa del juego →
+          </a>
+        )
+      }
+    </div>
+  </div>
+</div>
+
+<script>
+  // Prioriza el botón según el dispositivo: APK en Android, EXE en Windows.
+  const ua = navigator.userAgent;
+  const platform = /Android/i.test(ua) ? 'android' : /Windows/i.test(ua) ? 'windows' : null;
+  if (platform) {
+    document.querySelectorAll('.game-buttons').forEach((group) => {
+      const btn = group.querySelector(`[data-platform="${platform}"]`);
+      if (btn) group.prepend(btn);
+    });
+  }
+</script>

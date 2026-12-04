@@ -1,0 +1,39 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import { routes, mensajes } from '../../config/site';
+---
+
+<ServicePage
+  path={routes.bodas}
+  metaTitle="Grupo Musical para Matrimonios y Fiestas Privadas en Bogotá | LeoVinz"
+  metaDescription="Música en vivo para matrimonios, cumpleaños y celebraciones privadas en Bogotá, la Sabana y Villavicencio. Desde acústico para la ceremonia hasta banda crossover para la fiesta."
+  breadcrumb="Matrimonios y fiestas privadas"
+  eyebrow="Eventos sociales"
+  h1="Música en vivo para matrimonios y fiestas privadas"
+  subtitle="De la ceremonia a la última canción de la noche: un show que acompaña cada momento y llena la pista."
+  serviceType="Música en vivo para matrimonios y eventos sociales"
+  waMessage={mensajes.boda}
+  benefits={[
+    { title: 'Cada momento con su música', text: 'Ceremonia, cóctel, entrada, primer baile y fiesta: el repertorio cambia con la noche.' },
+    { title: 'Canciones especiales', text: 'Preparamos con anticipación la canción del primer baile o un tema que sea importante para ustedes.' },
+    { title: 'Compromiso por contrato', text: 'Tu fecha queda asegurada por escrito. Sin sorpresas el día del evento.' },
+    { title: 'Pista llena', text: 'Baladas, pop, rock, salsa, merengue y folclor llanero para todas las edades.' },
+    { title: 'Sonido propio', text: 'Equipo técnico según el formato, coordinado con el organizador o wedding planner.' },
+    { title: 'Bogotá y alrededores', text: 'Haciendas de la Sabana, salones en Bogotá y eventos en Villavicencio.' },
+  ]}
+  formatos={[
+    { name: 'Acústico para ceremonia y cóctel', text: 'Música elegante para la entrada, la ceremonia y la recepción.' },
+    { name: 'Show de Baladas, Pop y Rock en Español', text: 'Para celebraciones que quieren cantar toda la noche.' },
+    { name: 'Banda completa crossover', text: 'La fiesta completa: géneros bailables para que nadie se quede sentado.' },
+  ]}
+  ideal={['Matrimonios en haciendas y salones', 'Cumpleaños y aniversarios', 'Quinceañeros y celebraciones familiares', 'Despedidas y reuniones privadas']}
+  related={[
+    { label: '¿Grupo en vivo o DJ? Comparativa para eventos', href: '/blog/grupo-musical-en-vivo-vs-dj-eventos/' },
+    { label: 'Precios de un grupo musical en Bogotá', href: routes.precios },
+  ]}
+  faq={[
+    { q: '¿Pueden tocar en la ceremonia y en la fiesta?', a: 'Sí. Podemos combinar un formato acústico para la ceremonia y el cóctel con un formato de banda para la fiesta.' },
+    { q: '¿Tocan fuera de Bogotá?', a: 'Sí. Cubrimos Bogotá, la Sabana (Chía, Cajicá, La Calera, Sopó y alrededores) y Villavicencio. Para otras ciudades, consúltanos por WhatsApp.' },
+    { q: '¿Podemos pedir canciones?', a: 'Claro. Con anticipación preparamos las canciones especiales que sean importantes para ustedes.' },
+  ]}
+/>

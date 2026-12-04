@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, routes, wa, mensajes } from '../config/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const opciones = [
+  { label: 'Evento corporativo', msg: mensajes.corporativo },
+  { label: 'Fiesta de fin de año', msg: mensajes.finDeAno },
+  { label: 'Bar, pub u hotel', msg: mensajes.rock },
+  { label: 'Matrimonio o fiesta privada', msg: mensajes.boda },
+  { label: 'Me cancelaron, es urgente', msg: mensajes.urgente },
+  { label: 'Prensa / press kit', msg: 'Hola, escribo de un medio / promotora y quiero el press kit de LeoVinz.' },
+];
+---
+
+<BaseLayout
+  title="Booking LeoVinz | Contrataciones y Management"
+  description="Contrata a LeoVinz para tu evento: escribe directo por WhatsApp a la Booking Manager o al correo booking@leovinz.com. Bogotá, la Sabana y Villavicencio."
+  schema={[breadcrumbSchema([{ name: 'Inicio', path: '/' }, { name: 'Booking', path: routes.booking }])]}
+>
+  <PageHero
+    eyebrow="Booking y management"
+    title="Hablemos de tu evento"
+    subtitle="Todas las contrataciones se coordinan directamente con la Booking Manager de LeoVinz. Elige el tipo de evento y te abrimos WhatsApp con el mensaje listo."
+  />
+
+  <section class="section">
+    <div class="container-x grid gap-12 lg:grid-cols-[1.3fr_1fr]">
+      <div>
+        <h2 class="text-2xl font-bold">¿Qué tipo de evento es?</h2>
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          {
+            opciones.map((o) => (
+              <a href={wa(o.msg)} target="_blank" rel="noopener" class="card group flex items-center justify-between p-5 transition hover:border-gold/60">
+                <span class="font-semibold">{o.label}</span>
+                <span class="text-gold transition group-hover:translate-x-1">→</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <div class="card stage-glow p-8">
+        <h2 class="text-2xl font-bold">Contacto directo</h2>
+        <dl class="mt-6 space-y-5">
+          <div>
+            <dt class="text-sm text-silver">WhatsApp Booking Manager</dt>
+            <dd class="mt-1"><a href={wa(mensajes.general)} target="_blank" rel="noopener" class="font-display text-xl font-bold text-gold hover:underline">{site.whatsappDisplay}</a></dd>
+          </div>
+          <div>
+            <dt class="text-sm text-silver">Correo</dt>
+            <dd class="mt-1"><a href={`mailto:${site.email}`} class="font-display text-xl font-bold hover:text-gold">{site.email}</a></dd>
+          </div>
+          <div>
+            <dt class="text-sm text-silver">Cobertura</dt>
+            <dd class="mt-1 text-white/85">{site.cobertura.join(', ')}</dd>
+          </div>
+        </dl>
+        <p class="mt-8 text-sm text-silver">Para cotizar más rápido ten a mano: fecha, ciudad, tipo de evento, número de invitados y horario.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

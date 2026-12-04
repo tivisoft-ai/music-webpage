@@ -1,0 +1,81 @@
+---
+// Página pilar de SEO local (con navegación completa e indexable).
+// Para anuncios usa /lp/musica-eventos-bogota/.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FormatPicker from '../components/FormatPicker.astro';
+import TrustBanner from '../components/TrustBanner.astro';
+import FAQ from '../components/FAQ.astro';
+import CTASection from '../components/CTASection.astro';
+import { routes, wa, mensajes } from '../config/site';
+import { faqSchema, serviceSchema, breadcrumbSchema } from '../lib/schema';
+
+const zonas = ['Norte de Bogotá (Usaquén, Chicó, Santa Bárbara)', 'Chapinero y centro', 'Occidente y Salitre', 'Sur de Bogotá', 'Chía, Cajicá y Cota', 'La Calera, Sopó y Guasca', 'Haciendas de la Sabana', 'Villavicencio y el Meta'];
+
+const faq = [
+  { q: '¿Cuánto cuesta un grupo musical para un evento en Bogotá?', a: 'Depende del formato (acústico; baladas, pop y rock en español; o banda crossover completa), la duración, la fecha y el lugar. Escríbenos por WhatsApp con esos datos y te enviamos la cotización. También puedes leer nuestra guía de precios en el blog.' },
+  { q: '¿Qué géneros tocan?', a: 'Baladas, pop y rock en español, y en formato crossover también salsa, merengue y folclor llanero, además de las canciones originales de LeoVinz.' },
+  { q: '¿Tocan en haciendas y municipios de la Sabana?', a: 'Sí. Cubrimos Chía, Cajicá, Cota, La Calera, Sopó, Guasca y demás municipios cercanos, además de Villavicencio.' },
+  { q: '¿Qué pasa si hay un problema técnico durante el evento?', a: 'Llevamos equipo técnico propio según el formato y un plan de contingencia para que el show continúe.' },
+];
+---
+
+<BaseLayout
+  title="Grupo Musical para Eventos en Bogotá | Baladas, Pop, Rock y Crossover | LeoVinz"
+  description="Grupo musical en vivo para eventos en Bogotá, la Sabana y Villavicencio: baladas, pop, rock en español y crossover para empresas, matrimonios, bares y fiestas privadas. Contrato y sonido propio."
+  waMessage={mensajes.bogota}
+  schema={[
+    serviceSchema({ name: 'Grupo musical para eventos en Bogotá', description: 'Baladas, pop, rock en español y crossover en vivo para eventos en Bogotá y la Sabana.', path: routes.bogota, serviceType: 'Música en vivo para eventos' }),
+    faqSchema(faq),
+    breadcrumbSchema([{ name: 'Inicio', path: '/' }, { name: 'Música para eventos en Bogotá', path: routes.bogota }]),
+  ]}
+>
+  <PageHero
+    eyebrow="Bogotá · Sabana · Villavicencio"
+    title="Grupo musical en vivo para eventos en Bogotá"
+    subtitle="Baladas, pop, rock en español y formato crossover de alto impacto para empresas, matrimonios, bares y fiestas privadas. Un artista con música propia, banda profesional y sonido propio."
+  >
+    <a href={wa(mensajes.bogota)} target="_blank" rel="noopener" class="btn-gold !px-8 !py-4 !text-base">Cotizar por WhatsApp</a>
+    <a href={routes.formatos} class="btn-outline !px-8 !py-4 !text-base">Ver repertorio</a>
+  </PageHero>
+
+  <section class="section">
+    <div class="container-x prose-lv !max-w-4xl">
+      <h2>Música en vivo para cada tipo de evento en Bogotá</h2>
+      <p>
+        Organizar un evento en Bogotá implica cuadrar muchas piezas: lugar, catering, logística y, sobre todo, la música que define el ambiente. En LeoVinz llevamos shows de <strong>baladas, pop y rock en español</strong> y formatos <strong>crossover</strong> a eventos corporativos, fiestas de fin de año, matrimonios, bares y hoteles en toda la ciudad y la Sabana.
+      </p>
+      <p>
+        A diferencia de una lista de reproducción o de un grupo armado a última hora, trabajamos con <strong>contrato formal</strong>, ensayos previos, prueba de sonido con anticipación y equipo técnico propio según el formato. Así tu evento no depende de la suerte.
+      </p>
+      <h3>Servicios en Bogotá</h3>
+      <ul>
+        <li><a href={routes.corporativos}>Eventos corporativos</a>: convenciones, lanzamientos y fiestas de empresa.</li>
+        <li><a href={routes.finDeAno}>Fiestas de fin de año</a>: banda crossover para el cierre de año.</li>
+        <li><a href={routes.rock}>Shows en bares y hoteles</a>: baladas, pop y rock en español en formato concierto.</li>
+        <li><a href={routes.bodas}>Matrimonios y fiestas privadas</a>: de la ceremonia a la pista de baile.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section border-t border-line">
+    <div class="container-x">
+      <h2 class="text-3xl font-extrabold sm:text-4xl">Formatos para tu evento</h2>
+      <p class="mt-3 text-silver">Elige uno y te abrimos WhatsApp con el mensaje listo.</p>
+      <div class="mt-10"><FormatPicker contexto="un evento en Bogotá" origen="musica-eventos-bogota" /></div>
+    </div>
+  </section>
+
+  <section class="section border-t border-line">
+    <div class="container-x">
+      <h2 class="text-3xl font-extrabold sm:text-4xl">Zonas de cobertura</h2>
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {zonas.map((z) => <li class="card px-5 py-4 text-sm text-white/85">{z}</li>)}
+      </ul>
+      <div class="mt-12"><TrustBanner /></div>
+    </div>
+  </section>
+
+  <FAQ items={faq} />
+  <CTASection message={mensajes.bogota} />
+</BaseLayout>

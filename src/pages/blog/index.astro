@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { routes } from '../../config/site';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+
+<BaseLayout
+  title="Blog LeoVinz | Guías para Contratar Música en Vivo en Bogotá"
+  description="Precios, checklists y comparativas para contratar un grupo musical en vivo para eventos corporativos, fiestas de fin de año y matrimonios en Bogotá."
+  schema={[breadcrumbSchema([{ name: 'Inicio', path: '/' }, { name: 'Blog', path: routes.blog }])]}
+>
+  <PageHero eyebrow="Blog" title="Guías para que tu evento suene bien" subtitle="Lo que necesitas saber antes de contratar música en vivo en Bogotá." />
+  <section class="section">
+    <div class="container-x grid gap-5 md:grid-cols-2">
+      {
+        posts.map((p) => (
+          <a href={`/blog/${p.id}/`} class="card group flex flex-col p-7 transition hover:border-gold/60">
+            <p class="text-xs font-semibold tracking-wider text-gold uppercase">{p.data.keyword}</p>
+            <h2 class="mt-3 text-xl leading-snug font-bold group-hover:text-gold">{p.data.title}</h2>
+            <p class="mt-3 text-sm text-silver">{p.data.excerpt}</p>
+            <span class="mt-auto pt-6 text-sm font-semibold text-gold">Leer →</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

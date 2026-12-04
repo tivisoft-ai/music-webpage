@@ -1,0 +1,19 @@
+---
+import { routes } from '../config/site';
+---
+
+<a
+  href={routes.garantia}
+  class="group card flex flex-col items-start gap-4 border-gold/30 p-6 transition hover:border-gold/70 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+>
+  <div class="flex items-start gap-4">
+    <span class="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" /><path d="M9 12l2 2 4-4" /></svg>
+    </span>
+    <div>
+      <p class="font-display text-lg font-bold">¿Otro grupo te canceló a última hora?</p>
+      <p class="mt-1 text-silver">Resuelve con nosotros: respaldo contractual, puntualidad y sonido propio.</p>
+    </div>
+  </div>
+  <span class="text-sm font-semibold whitespace-nowrap text-gold group-hover:underline">Ver cómo trabajamos →</span>
+</a>

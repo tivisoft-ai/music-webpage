@@ -1,0 +1,41 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import { routes, mensajes } from '../../config/site';
+---
+
+<ServicePage
+  path={routes.corporativos}
+  metaTitle="Música en Vivo para Eventos Corporativos en Bogotá | LeoVinz"
+  metaDescription="Banda en vivo para convenciones, lanzamientos de marca y fiestas de empresa en Bogotá y la Sabana. Contrato formal, sonido propio y repertorio crossover que integra a todo el equipo."
+  breadcrumb="Eventos corporativos"
+  eyebrow="Eventos corporativos"
+  h1="Música en vivo para eventos corporativos que tu equipo va a recordar"
+  subtitle="Convenciones, lanzamientos de marca, aniversarios y fiestas de empresa. Llegamos con contrato, logística resuelta y un show pensado para públicos diversos."
+  serviceType="Música en vivo para eventos corporativos"
+  waMessage={mensajes.corporativo}
+  benefits={[
+    { title: 'Contrato y facturación', text: 'Trabajamos bajo contrato formal, con condiciones claras para compras y recursos humanos.' },
+    { title: 'Puntualidad de escenario', text: 'Montaje y prueba de sonido con anticipación. El show empieza a la hora acordada.' },
+    { title: 'Repertorio para todos', text: 'De las baladas y el pop al rock, la salsa y el merengue: un setlist que conecta con todas las generaciones del equipo.' },
+    { title: 'Sonido propio', text: 'Equipo técnico propio según el formato, para no depender de terceros.' },
+    { title: 'Imagen cuidada', text: 'Vestuario y presentación acordes a la marca y al tono del evento.' },
+    { title: 'Un solo contacto', text: 'La Booking Manager coordina todo por WhatsApp: horarios, rider y requerimientos del venue.' },
+  ]}
+  formatos={[
+    { name: 'Acústico ejecutivo', text: 'Ideal para cócteles, cenas y recepciones. Música de ambiente con nivel de concierto.' },
+    { name: 'Show de Baladas, Pop y Rock en Español', text: 'Para convenciones y lanzamientos que necesitan energía y un momento memorable.' },
+    { name: 'Banda completa crossover', text: 'Para fiestas de empresa y cierres de año: baladas, pop, rock, salsa, merengue y folclor llanero.' },
+  ]}
+  ideal={['Fiestas de fin de año y cierres de gestión', 'Convenciones y congresos', 'Lanzamientos de producto y activaciones de marca', 'Aniversarios y celebraciones de empresa', 'Cenas de gala y premiaciones']}
+  related={[
+    { label: 'Fiestas de empresa de fin de año', href: routes.finDeAno },
+    { label: 'Cómo contratar música para la fiesta de fin de año', href: '/blog/como-contratar-musica-fiesta-fin-de-ano/' },
+    { label: 'Canciones que conectan en eventos empresariales', href: '/blog/repertorio-crossover-eventos-empresariales/' },
+  ]}
+  faq={[
+    { q: '¿Con cuánta anticipación debo reservar para un evento corporativo?', a: 'Para noviembre y diciembre recomendamos reservar con uno a dos meses de anticipación, porque son las fechas de mayor demanda. El resto del año, dos a cuatro semanas suelen ser suficientes. Para fechas urgentes, escríbenos igual por WhatsApp.' },
+    { q: '¿Emiten contrato y factura para la empresa?', a: 'Sí. Trabajamos con contrato formal y documentación para que el proceso de compras de tu empresa sea sencillo.' },
+    { q: '¿Llevan su propio sonido?', a: 'Sí, contamos con equipo técnico propio según el formato contratado. Si el venue ya tiene sonido, revisamos el rider técnico con su equipo.' },
+    { q: '¿Pueden adaptar el repertorio a nuestra empresa?', a: 'Sí. Armamos el setlist según la edad del público, el tipo de evento y el momento de la noche, y podemos incluir canciones especiales solicitadas con anticipación.' },
+  ]}
+/>

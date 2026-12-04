@@ -1,0 +1,35 @@
+---
+// Reemplaza al formulario: cada formato abre WhatsApp con el mensaje ya armado.
+import { wa, site } from '../config/site';
+interface Props {
+  contexto: string; // ej. 'fiesta de fin de año de mi empresa'
+  origen: string; // ej. 'eventos-fin-de-ano' (ayuda a saber de qué página llegó)
+}
+const { contexto, origen } = Astro.props;
+const formatos = [
+  { name: 'Baladas, Pop y Rock en Español', text: 'Las canciones que todos cantan: Juanes, Jarabe de Palo, Manuel Medrano, La Unión y más.', precio: site.precios.rockPop },
+  { name: 'Crossover Completo', text: 'Banda con artista invitado: baladas, pop, rock, salsa, merengue y llanera.', precio: site.precios.crossoverCompleto, destacado: true },
+  { name: 'Acústico', text: 'Para cócteles, cenas y espacios íntimos.', precio: site.precios.acustico },
+];
+const msg = (f: string) =>
+  `Hola, quiero cotizar a LeoVinz para ${contexto}.\nFormato: ${f}\nNombre / Empresa: \nFecha del evento: \nCiudad: \n(Vengo de leovinz.com/${origen})`;
+---
+
+<div class="grid gap-4 md:grid-cols-3">
+  {
+    formatos.map((f) => (
+      <a
+        href={wa(msg(f.name))}
+        target="_blank"
+        rel="noopener"
+        class:list={['card group flex flex-col p-6 transition hover:-translate-y-1', f.destacado ? 'border-gold/60' : 'hover:border-gold/50']}
+      >
+        {f.destacado && <span class="mb-3 self-start rounded-full bg-gold px-3 py-1 text-xs font-bold text-obsidian">El más pedido</span>}
+        <h3 class="text-xl font-bold">{f.name}</h3>
+        <p class="mt-2 text-sm text-silver">{f.text}</p>
+        {f.precio && <p class="mt-3 font-semibold text-gold">{f.precio}</p>}
+        <span class="mt-auto pt-6 text-sm font-semibold text-gold group-hover:underline">Cotizar este formato por WhatsApp →</span>
+      </a>
+    ))
+  }
+</div>

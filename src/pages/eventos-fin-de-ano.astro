@@ -1,0 +1,41 @@
+---
+// Landing exclusiva para Google Ads (cabecera sin fugas).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdsLanding from '../components/AdsLanding.astro';
+import { mensajes, routes } from '../config/site';
+import { faqSchema, serviceSchema } from '../lib/schema';
+
+const faq = [
+  { q: '¿Todavía hay fechas disponibles para diciembre?', a: 'Diciembre es la temporada más pedida. Escríbenos por WhatsApp con la fecha y te confirmamos disponibilidad de inmediato.' },
+  { q: '¿Qué incluye el show de fin de año?', a: 'Depende del formato: desde acústico para la cena hasta banda completa crossover con artista invitado para la fiesta. Incluye sonido propio según el formato y repertorio armado para tu público.' },
+  { q: '¿Facturan a la empresa?', a: 'Sí. Trabajamos con contrato formal y documentación para el proceso de compras de tu empresa.' },
+  { q: '¿Cubren eventos fuera de Bogotá?', a: 'Sí: Bogotá, la Sabana de Bogotá y Villavicencio. Otras ciudades bajo consulta.' },
+];
+---
+
+<BaseLayout
+  variant="landing"
+  title="Música en Vivo para Fiestas de Fin de Año de Empresa en Bogotá | LeoVinz"
+  description="Banda en vivo crossover para fiestas de fin de año y cierres de gestión en Bogotá y la Sabana: baladas, pop, rock, salsa, merengue y llanera. Contrato, sonido propio y cotización inmediata por WhatsApp."
+  waMessage={mensajes.finDeAno}
+  schema={[
+    faqSchema(faq),
+    serviceSchema({ name: 'Música en vivo para fiestas de fin de año', description: 'Banda crossover para fiestas de empresa y cierres de año.', path: routes.finDeAno, serviceType: 'Música en vivo para eventos' }),
+  ]}
+>
+  <AdsLanding
+    eyebrow="Fiestas de empresa · Cierre de año"
+    h1="La fiesta de fin de año que tu equipo va a recordar, con banda en vivo"
+    subtitle="Baladas, pop, rock, salsa, merengue y folclor llanero con LeoVinz y su banda crossover. Contrato formal, puntualidad y sonido propio en Bogotá, la Sabana y Villavicencio."
+    waMessage={mensajes.finDeAno}
+    contexto="la fiesta de fin de año de mi empresa"
+    origen="eventos-fin-de-ano"
+    puntos={[
+      { title: 'Contrato formal', text: 'Tu fecha queda asegurada por escrito.' },
+      { title: 'Prueba de sonido', text: 'Montaje y prueba con anticipación al evento.' },
+      { title: 'Repertorio ensayado', text: 'Setlist pensado para públicos corporativos.' },
+      { title: 'Plan de contingencia', text: 'Respaldo técnico para que el show no se detenga.' },
+    ]}
+    faq={faq}
+  />
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { routes } from '../config/site';
+---
+
+<BaseLayout title="Página no encontrada | LeoVinz" description="Esta página no existe." noindex>
+  <section class="stage-glow">
+    <div class="container-x py-32 text-center">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="mt-4 text-4xl font-extrabold sm:text-6xl">Esta canción no está en el setlist</h1>
+      <p class="mx-auto mt-5 max-w-md text-silver">La página que buscas no existe o cambió de lugar.</p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <a href={routes.home} class="btn-gold">Volver al inicio</a>
+        <a href={routes.juego} class="btn-outline">Ir al videojuego</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

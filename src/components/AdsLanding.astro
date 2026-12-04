@@ -1,0 +1,67 @@
+---
+// Cuerpo de las landings de conversión (Google Ads): sin enlaces de salida.
+import FormatPicker from './FormatPicker.astro';
+import FAQ from './FAQ.astro';
+import { wa } from '../config/site';
+
+interface Props {
+  eyebrow: string;
+  h1: string;
+  subtitle: string;
+  waMessage: string;
+  contexto: string;
+  origen: string;
+  puntos: { title: string; text: string }[];
+  faq: { q: string; a: string }[];
+}
+const p = Astro.props;
+---
+
+<section class="stage-glow border-b border-line">
+  <div class="container-x py-16 sm:py-24">
+    <p class="eyebrow">{p.eyebrow}</p>
+    <h1 class="mt-4 max-w-4xl text-4xl leading-[1.08] font-extrabold sm:text-5xl lg:text-6xl">{p.h1}</h1>
+    <p class="mt-6 max-w-2xl text-lg text-silver">{p.subtitle}</p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <a href={wa(p.waMessage)} target="_blank" rel="noopener" class="btn-gold !px-8 !py-4 !text-base">Cotizar por WhatsApp</a>
+      <p class="text-sm text-silver">Respuesta directa de la Booking Manager</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-x">
+    <h2 class="text-3xl font-extrabold sm:text-4xl">Elige el formato y cotiza en un clic</h2>
+    <p class="mt-3 text-silver">Te abrimos WhatsApp con el mensaje listo: solo completa fecha y ciudad.</p>
+    <div class="mt-10">
+      <FormatPicker contexto={p.contexto} origen={p.origen} />
+    </div>
+  </div>
+</section>
+
+<section class="section border-t border-line">
+  <div class="container-x">
+    <div class="card border-gold/40 p-8 sm:p-10">
+      <p class="eyebrow">Garantía</p>
+      <h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">Cumplimiento garantizado por contrato y rider técnico propio.</h2>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          p.puntos.map((pt) => (
+            <div>
+              <h3 class="font-bold text-gold">{pt.title}</h3>
+              <p class="mt-2 text-sm text-silver">{pt.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<FAQ items={p.faq} />
+
+<section class="pb-24">
+  <div class="container-x text-center">
+    <a href={wa(p.waMessage)} target="_blank" rel="noopener" class="btn-gold !px-10 !py-4 !text-base">Asegurar mi fecha por WhatsApp</a>
+  </div>
+</section>

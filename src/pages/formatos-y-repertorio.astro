@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CTASection from '../components/CTASection.astro';
+import { site, routes, wa, mensajes } from '../config/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+// TODO: ajusta alineaciones y repertorio a la realidad de la banda.
+const formatos = [
+  {
+    name: 'Acústico',
+    line: 'Voz y guitarra (opcional: percusión menor)',
+    para: 'Cócteles, cenas, ceremonias, hoteles y restaurantes.',
+  },
+  {
+    name: 'Baladas, Pop y Rock en Español',
+    line: 'Voz, guitarras, bajo, batería (y teclado según evento)',
+    para: 'Bares, pubs, convenciones y lanzamientos.',
+  },
+  {
+    name: 'Banda Completa Crossover',
+    line: 'LeoVinz + artista invitado + músicos de sesión (vientos y percusión según formato)',
+    para: 'Fiestas de empresa, fin de año, matrimonios y eventos masivos.',
+  },
+];
+
+const repertorio = [
+  { genero: 'Baladas, pop y rock en español', items: ['Juanes', 'Jarabe de Palo', 'Manuel Medrano', 'La Unión ("Lobo Hombre en París")', 'Canciones originales de LeoVinz'] },
+  { genero: 'Crossover bailable', items: ['Salsa', 'Merengue', 'Folclor llanero', 'Clásicos de fiesta para todas las edades'] },
+];
+---
+
+<BaseLayout
+  title="Formatos, Repertorio y Rider Técnico | LeoVinz"
+  description="Conoce las alineaciones de LeoVinz (acústico, banda y banda completa crossover), el repertorio de baladas, pop, rock en español y crossover, y solicita el rider técnico para tu evento."
+  schema={[breadcrumbSchema([{ name: 'Inicio', path: '/' }, { name: 'Formatos y repertorio', path: routes.formatos }])]}
+>
+  <PageHero
+    eyebrow="Formatos y repertorio"
+    title="Del acústico a la banda completa"
+    subtitle="Tres formatos y un repertorio que se adapta al público, al lugar y al momento de la noche."
+  >
+    {
+      site.assets.riderPdf ? (
+        <a href={site.assets.riderPdf} target="_blank" rel="noopener" class="btn-gold !px-8 !py-4 !text-base">Descargar rider técnico (PDF)</a>
+      ) : (
+        <a href={wa(mensajes.rider)} target="_blank" rel="noopener" class="btn-gold !px-8 !py-4 !text-base">Solicitar rider técnico</a>
+      )
+    }
+  </PageHero>
+
+  <section class="section">
+    <div class="container-x">
+      <h2 class="text-3xl font-extrabold sm:text-4xl">Alineaciones</h2>
+      <div class="mt-10 grid gap-5 lg:grid-cols-3">
+        {
+          formatos.map((f) => (
+            <div class="card flex flex-col p-7">
+              <h3 class="text-2xl font-bold">{f.name}</h3>
+              <p class="mt-4 text-sm font-semibold tracking-wide text-gold uppercase">Alineación</p>
+              <p class="mt-1 text-white/85">{f.line}</p>
+              <p class="mt-4 text-sm font-semibold tracking-wide text-gold uppercase">Ideal para</p>
+              <p class="mt-1 text-silver">{f.para}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section border-t border-line">
+    <div class="container-x">
+      <h2 class="text-3xl font-extrabold sm:text-4xl">Repertorio</h2>
+      <p class="mt-3 max-w-2xl text-silver">Una muestra de lo que suena en nuestros shows. El setlist final se arma para cada evento.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2">
+        {
+          repertorio.map((r) => (
+            <div class="card p-7">
+              <h3 class="text-xl font-bold text-gold">{r.genero}</h3>
+              <ul class="mt-4 space-y-2">
+                {r.items.map((i) => <li class="text-white/85">✦ {i}</li>)}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-8 text-sm text-silver">
+        ¿Quieres saber qué canciones funcionan mejor en empresas? Lee <a class="text-gold hover:underline" href="/blog/repertorio-crossover-eventos-empresariales/">el repertorio crossover para eventos empresariales</a>.
+      </p>
+    </div>
+  </section>
+
+  <CTASection title="¿Qué formato es para tu evento?" text="Cuéntanos tipo de evento, número de invitados y lugar, y te recomendamos el formato ideal." />
+</BaseLayout>

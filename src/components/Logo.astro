@@ -1,0 +1,16 @@
+---
+import { site } from '../config/site';
+interface Props {
+  height?: number;
+  dark?: boolean;
+}
+const { height = 44, dark = false } = Astro.props;
+---
+
+<img
+  src={dark ? site.assets.logoNegro : site.assets.logoBlanco}
+  alt="LeoVinz"
+  height={height}
+  style={`height:${height}px;width:auto`}
+  decoding="async"
+/>

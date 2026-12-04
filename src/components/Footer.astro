@@ -1,0 +1,59 @@
+---
+import Logo from './Logo.astro';
+import { site, routes, wa, mensajes } from '../config/site';
+interface Props {
+  variant?: 'full' | 'landing';
+}
+const { variant = 'full' } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-[#09090C]">
+  <div class="container-x py-14">
+    {
+      variant === 'full' ? (
+        <div class="grid gap-10 md:grid-cols-4">
+          <div class="md:col-span-2">
+            <Logo height={52} />
+            <p class="mt-5 max-w-sm text-sm text-silver">
+              Baladas, pop, rock en español y formato crossover de alto impacto para eventos corporativos, bares, matrimonios y fiestas privadas.
+            </p>
+            <p class="mt-4 text-sm text-silver">
+              <span class="text-white">Cobertura:</span> {site.cobertura.join(' · ')}
+            </p>
+          </div>
+          <div>
+            <h2 class="text-sm font-semibold text-white">Shows</h2>
+            <ul class="mt-4 space-y-2 text-sm text-silver">
+              <li><a class="hover:text-white" href={routes.corporativos}>Eventos corporativos</a></li>
+              <li><a class="hover:text-white" href={routes.rock}>Shows en bares y hoteles</a></li>
+              <li><a class="hover:text-white" href={routes.bodas}>Matrimonios y fiestas</a></li>
+              <li><a class="hover:text-white" href={routes.finDeAno}>Fiestas de fin de año</a></li>
+              <li><a class="hover:text-white" href={routes.bogota}>Música para eventos en Bogotá</a></li>
+              <li><a class="hover:text-white" href={routes.formatos}>Formatos y repertorio</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="text-sm font-semibold text-white">Booking</h2>
+            <ul class="mt-4 space-y-2 text-sm text-silver">
+              <li><a class="hover:text-white" href={wa(mensajes.general)} target="_blank" rel="noopener">WhatsApp {site.whatsappDisplay}</a></li>
+              <li><a class="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a></li>
+              <li><a class="hover:text-white" href={site.redes.instagram} target="_blank" rel="noopener">Instagram @leitovinz</a></li>
+              <li><a class="hover:text-white" href={routes.musica}>Música original</a></li>
+              <li><a class="hover:text-white" href={routes.juego}>Videojuego</a></li>
+              <li><a class="hover:text-white" href={routes.blog}>Blog</a></li>
+            </ul>
+          </div>
+        </div>
+      ) : (
+        <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <Logo height={40} />
+          <p class="text-sm text-silver">
+            Booking: <a class="text-white hover:text-gold" href={wa(mensajes.general)} target="_blank" rel="noopener">{site.whatsappDisplay}</a> · {site.cobertura.join(' · ')}
+          </p>
+        </div>
+      )
+    }
+    <p class="mt-12 border-t border-line pt-6 text-xs text-silver/70">© {year} LeoVinz. Todos los derechos reservados.</p>
+  </div>
+</footer>

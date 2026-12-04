@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GameCard from '../components/GameCard.astro';
+import YouTubeFacade from '../components/YouTubeFacade.astro';
+import SpotifyFacade from '../components/SpotifyFacade.astro';
+import PlatformButtons from '../components/PlatformButtons.astro';
+import TrustBanner from '../components/TrustBanner.astro';
+import CTASection from '../components/CTASection.astro';
+import { site, routes, wa, mensajes } from '../config/site';
+
+const firstMusicLink = site.musica.spotify || site.musica.ultima.spotify || routes.musica;
+const hasPlayers = site.musica.spotifyEmbed || site.musica.youtubeVideoId;
+---
+
+<BaseLayout
+  title="LeoVinz | Música Original y Shows en Vivo en Bogotá y Colombia"
+  description="Baladas, pop, rock en español y formato crossover de alto impacto para eventos corporativos, bares, matrimonios y fiestas privadas en Bogotá, la Sabana y Villavicencio."
+>
+  <!-- HERO -->
+  <section class="stage-glow relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"></div>
+    <div class="container-x py-20 sm:py-28 lg:py-32">
+      <p class="eyebrow">Artista · Shows en vivo · Bogotá</p>
+      <h1 class="mt-5 max-w-4xl text-4xl leading-[1.05] font-extrabold sm:text-6xl lg:text-7xl">
+        LeoVinz: Música Original y Shows en Vivo que <span class="text-gold">Encienden el Escenario</span>
+      </h1>
+      <p class="mt-7 max-w-2xl text-lg text-silver sm:text-xl">
+        Baladas, pop, rock en español, y formato crossover de alto impacto para eventos corporativos y privados en Bogotá y Colombia.
+      </p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+        <a href={wa(mensajes.general)} target="_blank" rel="noopener" class="btn-gold !px-8 !py-4 !text-base">Cotizar Show en Vivo</a>
+        <a href={firstMusicLink} target={firstMusicLink.startsWith('http') ? '_blank' : undefined} rel="noopener" class="btn-outline !px-8 !py-4 !text-base">
+          Escuchar Música Original
+        </a>
+      </div>
+      <dl class="mt-14 grid max-w-2xl grid-cols-3 gap-6 border-t border-line pt-8 text-sm">
+        <div><dt class="text-silver">Formatos</dt><dd class="mt-1 font-display text-lg font-bold">Acústico a banda completa</dd></div>
+        <div><dt class="text-silver">Géneros</dt><dd class="mt-1 font-display text-lg font-bold">Baladas, pop, rock y crossover</dd></div>
+        <div><dt class="text-silver">Cobertura</dt><dd class="mt-1 font-display text-lg font-bold">Bogotá, Sabana y Villavicencio</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- STICKER / JUEGO -->
+  <section class="py-12 sm:py-16" id="sticker">
+    <div class="container-x">
+      <GameCard compact />
+    </div>
+  </section>
+
+  <!-- MÚSICA ORIGINAL -->
+  <section class="section border-t border-line">
+    <div class="container-x">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p class="eyebrow">Música original</p>
+          <h2 class="mt-3 text-3xl font-extrabold sm:text-5xl">Canciones con identidad propia</h2>
+          <p class="mt-4 max-w-xl text-silver">Nuevo lanzamiento: <strong class="text-white">"{site.musica.ultima.titulo}"</strong>. Escúchala y mira el videoclip.</p>
+        </div>
+        <PlatformButtons />
+      </div>
+      {
+        hasPlayers && (
+          <div class="mt-10 grid gap-6 lg:grid-cols-2">
+            <YouTubeFacade id={site.musica.youtubeVideoId} title={`${site.musica.ultima.titulo}, videoclip oficial de LeoVinz`} />
+            <SpotifyFacade />
+          </div>
+        )
+      }
+      <a href={routes.musica} class="mt-8 inline-block text-sm font-semibold text-gold hover:underline">Ver discografía y press kit →</a>
+    </div>
+  </section>
+
+  <!-- SHOWS EN VIVO -->
+  <section class="section border-t border-line">
+    <div class="container-x">
+      <p class="eyebrow">Shows en vivo</p>
+      <h2 class="mt-3 max-w-3xl text-3xl font-extrabold sm:text-5xl">Baladas, pop, rock y crossover: elige el show para tu público</h2>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        <article class="card flex flex-col p-8">
+          <p class="text-sm font-semibold text-gold">Formato concierto</p>
+          <h3 class="mt-2 text-2xl font-bold">Show de Baladas, Pop y Rock en Español</h3>
+          <p class="mt-3 text-silver">
+            El repertorio que todo el mundo canta: éxitos de Juanes, Jarabe de Palo, Manuel Medrano y clásicos como "Lobo Hombre en París" de La Unión, más canciones originales de LeoVinz.
+          </p>
+          <ul class="mt-6 space-y-2 text-sm text-white/85">
+            <li>✦ Ideal para bares, pubs, hoteles y lanzamientos</li>
+            <li>✦ Formatos acústico, trío o banda</li>
+            <li>✦ Sonido y backline propios según formato</li>
+          </ul>
+          <div class="mt-auto flex flex-wrap gap-3 pt-8">
+            <a href={wa(mensajes.rock)} target="_blank" rel="noopener" class="btn-gold">Cotizar este show</a>
+            <a href={routes.rock} class="btn-outline">Ver detalles</a>
+          </div>
+        </article>
+
+        <article class="card relative flex flex-col overflow-hidden border-gold/40 p-8">
+          <span class="absolute top-6 right-6 rounded-full bg-gold px-3 py-1 text-xs font-bold text-obsidian">Temporada de fin de año</span>
+          <p class="text-sm font-semibold text-gold">Formato fiesta</p>
+          <h3 class="mt-2 text-2xl font-bold">Banda Completa Crossover &amp; Fin de Año</h3>
+          <p class="mt-3 text-silver">
+            Una juntanza de alto impacto: LeoVinz con artista invitado y músicos de sesión. Baladas, pop, rock, salsa, merengue y folclor llanero para que nadie se quede sentado.
+          </p>
+          <ul class="mt-6 space-y-2 text-sm text-white/85">
+            <li>✦ Fiestas de empresa, convenciones y cierres de año</li>
+            <li>✦ Matrimonios y celebraciones privadas</li>
+            <li>✦ Setlist armado según el público y la hora</li>
+          </ul>
+          <div class="mt-auto flex flex-wrap gap-3 pt-8">
+            <a href={wa(mensajes.finDeAno)} target="_blank" rel="noopener" class="btn-gold">Cotizar fiesta</a>
+            <a href={routes.corporativos} class="btn-outline">Eventos corporativos</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-3">
+        <a href={routes.corporativos} class="card p-5 transition hover:border-gold/50"><p class="font-display font-semibold">Eventos corporativos →</p><p class="mt-1 text-sm text-silver">Convenciones, marcas y fiestas de empresa</p></a>
+        <a href={routes.bodas} class="card p-5 transition hover:border-gold/50"><p class="font-display font-semibold">Matrimonios y fiestas →</p><p class="mt-1 text-sm text-silver">Eventos sociales de alto nivel</p></a>
+        <a href={routes.formatos} class="card p-5 transition hover:border-gold/50"><p class="font-display font-semibold">Formatos y repertorio →</p><p class="mt-1 text-sm text-silver">Alineaciones, setlist y rider técnico</p></a>
+      </div>
+
+      <div class="mt-10">
+        <TrustBanner />
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

@@ -1,0 +1,37 @@
+---
+// Variante de /musica-eventos-bogota/ SOLO para Google Ads: sin navegación y noindex.
+// Usa esta URL como destino de los anuncios.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdsLanding from '../../../components/AdsLanding.astro';
+import { mensajes } from '../../../config/site';
+
+const faq = [
+  { q: '¿En qué zonas de Bogotá tocan?', a: 'En toda Bogotá, la Sabana (Chía, Cajicá, La Calera, Sopó, Cota y alrededores) y también en Villavicencio.' },
+  { q: '¿Qué tipo de eventos cubren?', a: 'Eventos corporativos, fiestas de fin de año, matrimonios, fiestas privadas, bares y hoteles.' },
+  { q: '¿Cómo cotizo?', a: 'Elige un formato y te abrimos WhatsApp con el mensaje listo. La Booking Manager te responde con disponibilidad y cotización.' },
+];
+---
+
+<BaseLayout
+  variant="landing"
+  noindex
+  title="Grupo Musical para Eventos en Bogotá | Baladas, Pop, Rock y Crossover | LeoVinz"
+  description="Grupo musical en vivo para eventos en Bogotá y la Sabana: baladas, pop, rock en español y crossover para empresas, matrimonios y fiestas. Cotiza por WhatsApp."
+  waMessage={mensajes.bogota}
+>
+  <AdsLanding
+    eyebrow="Bogotá · Sabana · Villavicencio"
+    h1="Grupo musical en vivo para tu evento en Bogotá"
+    subtitle="Baladas, pop, rock en español y formato crossover de alto impacto para empresas, matrimonios y fiestas privadas. Contrato, puntualidad y sonido propio."
+    waMessage={mensajes.bogota}
+    contexto="un evento en Bogotá"
+    origen="lp/musica-eventos-bogota"
+    puntos={[
+      { title: 'Contrato formal', text: 'Tu fecha queda asegurada por escrito.' },
+      { title: 'Sonido propio', text: 'Equipo técnico según el formato.' },
+      { title: 'Puntualidad', text: 'Montaje y prueba de sonido con anticipación.' },
+      { title: 'Repertorio a la medida', text: 'Setlist según tu público y el momento.' },
+    ]}
+    faq={faq}
+  />
+</BaseLayout>

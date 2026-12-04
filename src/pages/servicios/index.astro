@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import TrustBanner from '../../components/TrustBanner.astro';
+import CTASection from '../../components/CTASection.astro';
+import { routes, wa, mensajes } from '../../config/site';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const servicios = [
+  { title: 'Eventos corporativos', text: 'Convenciones, marcas y fiestas de empresa con contrato y sonido propio.', href: routes.corporativos },
+  { title: 'Shows en bares y hoteles', text: 'Baladas, pop y rock en español para pubs, bares y hoteles.', href: routes.rock },
+  { title: 'Matrimonios y fiestas privadas', text: 'De la ceremonia a la pista: eventos sociales de alto nivel.', href: routes.bodas },
+  { title: 'Fiestas de fin de año', text: 'La banda crossover para el cierre de año de tu empresa.', href: routes.finDeAno },
+];
+---
+
+<BaseLayout
+  title="Shows en Vivo de LeoVinz | Baladas, Pop, Rock y Crossover en Bogotá"
+  description="Shows en vivo de LeoVinz para eventos corporativos, bares, hoteles, matrimonios y fiestas de fin de año en Bogotá, la Sabana y Villavicencio."
+  schema={[breadcrumbSchema([{ name: 'Inicio', path: '/' }, { name: 'Servicios', path: routes.servicios }])]}
+>
+  <PageHero
+    eyebrow="Shows en vivo"
+    title="Un show para cada tipo de evento"
+    subtitle="Baladas, pop, rock en español y crossover en formatos que van del acústico a la banda completa."
+  >
+    <a href={wa(mensajes.general)} target="_blank" rel="noopener" class="btn-gold !px-8 !py-4 !text-base">Cotizar por WhatsApp</a>
+  </PageHero>
+
+  <section class="section">
+    <div class="container-x grid gap-5 sm:grid-cols-2">
+      {
+        servicios.map((s) => (
+          <a href={s.href} class="card group p-8 transition hover:border-gold/60">
+            <h2 class="text-2xl font-bold group-hover:text-gold">{s.title}</h2>
+            <p class="mt-3 text-silver">{s.text}</p>
+            <span class="mt-6 inline-block text-sm font-semibold text-gold">Ver detalles →</span>
+          </a>
+        ))
+      }
+    </div>
+    <div class="container-x mt-10"><TrustBanner /></div>
+  </section>
+  <CTASection />
+</BaseLayout>

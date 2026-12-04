@@ -1,0 +1,42 @@
+---
+// Carga diferida: solo muestra la miniatura; el iframe se carga al hacer clic.
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+
+{
+  id && (
+    <div class="yt-facade card relative aspect-video overflow-hidden" data-id={id} data-title={title}>
+      <button type="button" class="group absolute inset-0 h-full w-full" aria-label={`Reproducir: ${title}`}>
+        <img
+          src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover opacity-80 transition group-hover:opacity-100"
+        />
+        <span class="absolute inset-0 flex items-center justify-center">
+          <span class="flex h-16 w-16 items-center justify-center rounded-full bg-gold text-obsidian shadow-xl transition group-hover:scale-110">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          </span>
+        </span>
+      </button>
+    </div>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.yt-facade').forEach((el) => {
+    el.querySelector('button')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1&rel=0`;
+      iframe.title = el.dataset.title || 'Video';
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      iframe.className = 'absolute inset-0 h-full w-full';
+      el.replaceChildren(iframe);
+    });
+  });
+</script>

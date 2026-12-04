@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output and Astro cache
+dist/
+.astro/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Game binaries (host them outside the repo)
+*.apk
+*.exe
+*.aab
+*.zip

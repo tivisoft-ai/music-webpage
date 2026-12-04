@@ -1,0 +1,22 @@
+---
+// Botones a plataformas y redes. Solo se muestran los que tienen enlace.
+import { site } from '../config/site';
+const m = site.musica;
+const links = [
+  { label: 'Spotify', href: m.spotify || m.ultima.spotify },
+  { label: 'YouTube', href: m.youtube || m.ultima.youtube },
+  { label: 'Apple Music', href: m.ultima.appleMusic },
+  { label: 'YouTube Music', href: m.youtubeMusic },
+  { label: 'Instagram', href: site.redes.instagram },
+].filter((l) => l.href);
+---
+
+<div class="flex flex-wrap gap-3">
+  {
+    links.map((l) => (
+      <a href={l.href} target="_blank" rel="noopener" class="btn-outline">
+        {l.label}
+      </a>
+    ))
+  }
+</div>

@@ -1,0 +1,77 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTASection from '../../components/CTASection.astro';
+import { routes, wa, mensajes } from '../../config/site';
+import { articleSchema, faqSchema, breadcrumbSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const path = `/blog/${post.id}/`;
+const message = mensajes[d.cta];
+const others = (await getCollection('blog')).filter((p) => p.id !== post.id).slice(0, 3);
+const fecha = d.date.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+const schema: object[] = [
+  articleSchema({ title: d.title, description: d.description, path, date: d.date }),
+  breadcrumbSchema([
+    { name: 'Inicio', path: '/' },
+    { name: 'Blog', path: routes.blog },
+    { name: d.title, path },
+  ]),
+];
+if (d.faq.length) schema.push(faqSchema(d.faq));
+---
+
+<BaseLayout title={d.metaTitle} description={d.description} schema={schema} waMessage={message}>
+  <article>
+    <header class="stage-glow border-b border-line">
+      <div class="container-x max-w-4xl py-16 sm:py-24">
+        <nav aria-label="Migas de pan" class="text-sm text-silver">
+          <a href="/" class="hover:text-white">Inicio</a> / <a href={routes.blog} class="hover:text-white">Blog</a>
+        </nav>
+        <h1 class="mt-6 text-3xl leading-tight font-extrabold sm:text-5xl">{d.title}</h1>
+        <p class="mt-5 text-sm text-silver">Por LeoVinz · <time datetime={d.date.toISOString()}>{fecha}</time></p>
+      </div>
+    </header>
+
+    <div class="container-x grid max-w-6xl gap-12 py-16 lg:grid-cols-[1fr_280px]">
+      <div class="prose-lv">
+        <Content />
+      </div>
+      <aside class="lg:sticky lg:top-24 lg:self-start">
+        <div class="card stage-glow p-6">
+          <p class="font-display text-lg font-bold">¿Necesitas música para tu evento?</p>
+          <p class="mt-2 text-sm text-silver">Escríbele directo a la Booking Manager.</p>
+          <a href={wa(message)} target="_blank" rel="noopener" class="btn-gold mt-5 w-full">Cotizar por WhatsApp</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  {d.faq.length > 0 && <FAQ items={d.faq} />}
+
+  <section class="section border-t border-line">
+    <div class="container-x">
+      <h2 class="text-2xl font-bold">Sigue leyendo</h2>
+      <div class="mt-6 grid gap-5 md:grid-cols-3">
+        {
+          others.map((p) => (
+            <a href={`/blog/${p.id}/`} class="card p-6 transition hover:border-gold/60">
+              <p class="font-display font-semibold">{p.data.title}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTASection message={message} />
+</BaseLayout>
