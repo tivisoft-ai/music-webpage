@@ -88,8 +88,8 @@ export const site = {
   // Si los dejas vacíos, no se carga ningún script de terceros.
   analytics: {
     ga4Id: '', // ej. 'G-XXXXXXX'
-    googleAdsId: '', // ej. 'AW-XXXXXXX'
-    googleAdsWhatsappLabel: '', // etiqueta de conversión para el clic en WhatsApp
+    googleAdsId: 'AW-866461797',
+    googleAdsWhatsappLabel: 'zYGmCNed_MQdEOXQlJ0D', // etiqueta de conversión para el clic en WhatsApp
   },
 };
 

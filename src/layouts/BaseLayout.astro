@@ -87,7 +87,7 @@ const tagId = ga4Id || googleAdsId;
               if (!a) return;
               gtag('event', 'whatsapp_click', { page_path: location.pathname, link_text: a.textContent.trim() });
               if (googleAdsId && googleAdsWhatsappLabel) {
-                gtag('event', 'conversion', { send_to: googleAdsId + '/' + googleAdsWhatsappLabel });
+                gtag('event', 'conversion', { send_to: googleAdsId + '/' + googleAdsWhatsappLabel, value: 1.0, currency: 'COP' });
               }
             });
           </script>
