@@ -13,8 +13,8 @@ export const site = {
     'LeoVinz: baladas, pop, rock en español y formato crossover de alto impacto para eventos corporativos, bares, matrimonios y fiestas privadas en Bogotá, la Sabana y Villavicencio.',
 
   // ---------- Contacto (Booking Manager) ----------
-  whatsapp: '573102134709', // Formato internacional sin "+" ni espacios
-  whatsappDisplay: '+57 310 213 4709',
+  whatsapp: '573015485944', // Formato internacional sin "+" ni espacios
+  whatsappDisplay: '+57 301 548 5944',
   email: 'booking@leovinz.com',
   cobertura: ['Bogotá', 'Sabana de Bogotá', 'Villavicencio'],
 

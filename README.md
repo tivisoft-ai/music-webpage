@@ -1,7 +1,7 @@
 # leovinz.com
 
 Sitio estático de LeoVinz hecho en **Astro 5 + Tailwind CSS 4**, publicado gratis en **GitHub Pages**.
-Todos los botones de contacto abren WhatsApp (+57 310 213 4709) con el mensaje ya escrito. El sitio no tiene formularios.
+Todos los botones de contacto abren WhatsApp (+57 301 548 5944) con el mensaje ya escrito. El sitio no tiene formularios.
 
 ## 1. Probarlo en tu computador
 
