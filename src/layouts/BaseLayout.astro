@@ -38,7 +38,7 @@ const {
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 const ogAbs = new URL(ogImage, site.url).toString();
 const jsonLd = [artistSchema, websiteSchema, ...schema];
-const { ga4Id, googleAdsId, googleAdsWhatsappLabel } = site.analytics;
+const { ga4Id, googleAdsId, googleAdsWhatsappLabels, gtmId } = site.analytics;
 const tagId = ga4Id || googleAdsId;
 ---
 
@@ -68,12 +68,26 @@ const tagId = ga4Id || googleAdsId;
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     {
+      gtmId && (
+        <script is:inline define:vars={{ gtmId }}>
+          (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0], j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+          })(window, document, 'script', 'dataLayer', gtmId);
+        </script>
+      )
+    }
+    {
       tagId && (
         <>
           <script async src={`https://www.googletagmanager.com/gtag/js?id=${tagId}`} />
           <script
             is:inline
-            define:vars={{ ga4Id, googleAdsId, googleAdsWhatsappLabel }}
+            define:vars={{ ga4Id, googleAdsId, googleAdsWhatsappLabels }}
           >
             window.dataLayer = window.dataLayer || [];
             function gtag() { dataLayer.push(arguments); }
@@ -86,8 +100,10 @@ const tagId = ga4Id || googleAdsId;
               const a = e.target.closest && e.target.closest('a[href*="wa.me"]');
               if (!a) return;
               gtag('event', 'whatsapp_click', { page_path: location.pathname, link_text: a.textContent.trim() });
-              if (googleAdsId && googleAdsWhatsappLabel) {
-                gtag('event', 'conversion', { send_to: googleAdsId + '/' + googleAdsWhatsappLabel, value: 1.0, currency: 'COP' });
+              if (googleAdsId) {
+                googleAdsWhatsappLabels.forEach((label) => {
+                  gtag('event', 'conversion', { send_to: googleAdsId + '/' + label, value: 1.0, currency: 'COP' });
+                });
               }
             });
           </script>
@@ -96,6 +112,13 @@ const tagId = ga4Id || googleAdsId;
     }
   </head>
   <body class="min-h-screen bg-obsidian">
+    {
+      gtmId && (
+        <noscript>
+          <iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style="display:none;visibility:hidden" />
+        </noscript>
+      )
+    }
     <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn-gold">Saltar al contenido</a>
     {variant === 'landing' ? <LandingHeader waMessage={waMessage} /> : <Navbar />}
     <main id="contenido">

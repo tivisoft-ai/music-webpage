@@ -89,7 +89,14 @@ export const site = {
   analytics: {
     ga4Id: '', // ej. 'G-XXXXXXX'
     googleAdsId: 'AW-866461797',
-    googleAdsWhatsappLabel: 'zYGmCNed_MQdEOXQlJ0D', // etiqueta de conversión para el clic en WhatsApp
+    // Etiquetas de conversión que se envían en cada clic a WhatsApp.
+    // Deja solo la que use tu campaña para no contar doble.
+    googleAdsWhatsappLabels: [
+      'zYGmCNed_MQdEOXQlJ0D', // "Click en whatsapp"
+    ],
+    // Contenedor de Google Tag Manager (opcional). Solo instala el contenedor;
+    // las conversiones de arriba se envían directo, sin depender de él.
+    gtmId: 'GTM-5T83P7BM',
   },
 };
 
