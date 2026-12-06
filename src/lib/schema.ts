@@ -15,7 +15,6 @@ export const artistSchema = {
   image: abs(site.assets.ogImage),
   description: site.description,
   genre: ['Baladas', 'Pop', 'Rock en español', 'Crossover'],
-  email: site.email,
   telephone: `+${site.whatsapp}`,
   areaServed: site.cobertura.map((name) => ({ '@type': 'City', name })),
   ...(sameAs.length ? { sameAs } : {}),

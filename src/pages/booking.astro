@@ -16,7 +16,7 @@ const opciones = [
 
 <BaseLayout
   title="Booking LeoVinz | Contrataciones y Management"
-  description="Contrata a LeoVinz para tu evento: escribe directo por WhatsApp a la Booking Manager o al correo booking@leovinz.com. Bogotá, la Sabana y Villavicencio."
+  description="Contrata a LeoVinz para tu evento: escribe directo por WhatsApp a la Booking Manager. Bogotá, la Sabana y Villavicencio."
   schema={[breadcrumbSchema([{ name: 'Inicio', path: '/' }, { name: 'Booking', path: routes.booking }])]}
 >
   <PageHero
@@ -46,10 +46,6 @@ const opciones = [
           <div>
             <dt class="text-sm text-silver">WhatsApp Booking Manager</dt>
             <dd class="mt-1"><a href={wa(mensajes.general)} target="_blank" rel="noopener" class="font-display text-xl font-bold text-gold hover:underline">{site.whatsappDisplay}</a></dd>
-          </div>
-          <div>
-            <dt class="text-sm text-silver">Correo</dt>
-            <dd class="mt-1"><a href={`mailto:${site.email}`} class="font-display text-xl font-bold hover:text-gold">{site.email}</a></dd>
           </div>
           <div>
             <dt class="text-sm text-silver">Cobertura</dt>

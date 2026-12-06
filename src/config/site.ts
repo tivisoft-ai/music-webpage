@@ -15,7 +15,6 @@ export const site = {
   // ---------- Contacto (Booking Manager) ----------
   whatsapp: '573015485944', // Formato internacional sin "+" ni espacios
   whatsappDisplay: '+57 301 548 5944',
-  email: 'booking@leovinz.com',
   cobertura: ['Bogotá', 'Sabana de Bogotá', 'Villavicencio'],
 
   // ---------- Redes sociales ----------
