@@ -49,9 +49,9 @@ export const site = {
   // ---------- Videojuego "Pedaleando sin parar" ----------
   juego: {
     nombre: 'Pedaleando sin parar',
-    // Página oficial del juego (Tivisoft Games). Los tres botones (jugar online,
+    // Página del juego en Itch.io. Los tres botones (jugar online,
     // APK y EXE) llevan a esta misma dirección.
-    url: 'https://tivisoft.com/es/games',
+    url: 'https://tivisoft.itch.io/pedaleando',
     estudio: 'Tivisoft Games',
     version: '1.0.0', // TODO
     apkPeso: '', // TODO: ej. '85 MB'

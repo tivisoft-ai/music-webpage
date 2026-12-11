@@ -21,7 +21,7 @@ npm run build     # genera la carpeta dist/
 | Instagram | `redes.instagram` |
 | Último lanzamiento y canción más exitosa | `musica.ultima`, `musica.exito` |
 | Reproductores con carga diferida | `musica.spotifyEmbed` (ej. `artist/XXXX`), `musica.youtubeVideoId`, `musica.cancionJuegoVideoId` |
-| Juego: página oficial (los tres botones llevan ahí) | `juego.url` |
+| Juego: página en Itch.io (los tres botones llevan ahí) | `juego.url` |
 | Precios (opcional) | `precios.*`: si se quedan en `null`, la página muestra "Cotiza por WhatsApp" |
 | Rider técnico y press kit | `assets.riderPdf`, `assets.pressKit` |
 | Google Analytics / Google Ads (opcional) | `analytics.*`: con los ID puestos, cada clic a WhatsApp cuenta como conversión |
@@ -36,7 +36,7 @@ Los archivos que hay ahora son **provisionales**. Reemplázalos con tus archivos
 - `og-leovinz.jpg`: imagen de 1200×630 px que se ve al compartir el enlace en redes y WhatsApp.
 
 ### Videojuego
-Los botones "Jugar Online", "Descargar APK" y "Descargar .EXE" llevan todos a la página oficial del juego (`juego.url`). No subas archivos `.apk` ni `.exe` al repositorio: el `.gitignore` ya los bloquea.
+Los botones "Jugar Online", "Descargar APK" y "Descargar .EXE" llevan todos a la página del juego en Itch.io (`juego.url`). No subas archivos `.apk` ni `.exe` al repositorio: el `.gitignore` ya los bloquea.
 
 ## 3. Publicar en GitHub Pages
 
